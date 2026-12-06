@@ -250,7 +250,7 @@ export const english = {
     "start playing beep %1": "SPIKE_SND_BEEP_START",
     "when %1 is %2": "SPIKE_EVT_ORIENT",
     "when %1": "SPIKE_EVT_GESTURE",
-    "when %1": "SPIKE_EVT_COND",
+    "when <$1>": "SPIKE_EVT_COND",
     "stop other stacks": "SPIKE_CTRL_STOP_OTHER",
     "%1 raw %2": "SPIKE_MSENS_RAW",
     "%1 reflection %2 %3 % ?": "SPIKE_MSENS_REFL_CMP",
