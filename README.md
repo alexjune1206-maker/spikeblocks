@@ -1,7 +1,7 @@
 # spikeblocks
 
-[![License: MIT](https://shields.io)](LICENSE)[LICENSE]
-[![Live Demo](https://shields.io)](https://alexjune1206-maker.github.io/spikeblocks)
+[![License: MIT](https://img.shields.io/badge/MIT-License-blue)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/Github-Demo-blue?logo=github)](https://alexjune1206-maker.github.io/spikeblocks)
 
 Generate **LEGO Education SPIKE (Word Blocks)** SVG and PNG images from plain text.
 Forked from [scratchblocks](https://github.com/scratchblocks/scratchblocks) and adapted with official LEGO Education SPIKE colors, custom SVG icons, interactive 5x5 LED matrices, and full block syntax support.
