@@ -70,6 +70,11 @@ ${createRule("custom", name, style)}
 ${createRule("extension", name, style)}
 ${createRule("obsolete", name, style)}
 ${createRule("grey", name, style)}
+${createRule("motors", name, style)}
+${createRule("movement", name, style)}
+${createRule("light", name, style)}
+${createRule("sensors", name, style)}
+${createRule("spike-extensions", name, style)}
 
 svg${name} .sb3-label {
   fill: ${style.label};
@@ -99,6 +104,21 @@ svg${name} .sb3-extension-line {
 `
 
 const originalStyle = {
+  motorsPrimary: "#0090F5",
+  motorsSecondary: "#0078CC",
+  motorsTertiary: "#0062A6",
+  movementPrimary: "#FF4CCD",
+  movementSecondary: "#D936AA",
+  movementTertiary: "#B2248A",
+  lightPrimary: "#9B6AF6",
+  lightSecondary: "#7D4EE0",
+  lightTertiary: "#571CC1",
+  sensorsPrimary: "#34CCF1",
+  sensorsSecondary: "#22B2D6",
+  sensorsTertiary: "#368FA9",
+  "spike-extensionsPrimary": "#00B4AF",
+  "spike-extensionsSecondary": "#00918D",
+  "spike-extensionsTertiary": "#005654",
   label: "#fff",
   inputColorStroke: "#fff",
   inputFill: "#fff",
@@ -113,37 +133,37 @@ const originalStyle = {
   looksSecondary: "#855cd6",
   looksTertiary: "#774dcb",
 
-  soundPrimary: "#cf63cf",
-  soundSecondary: "#c94fc9",
-  soundTertiary: "#bd42bd",
+  soundPrimary: "#C061F1",
+  soundSecondary: "#9E46CE",
+  soundTertiary: "#642E7F",
 
-  controlPrimary: "#ffab19",
-  controlSecondary: "#ec9c13",
-  controlTertiary: "#cf8b17",
+  controlPrimary: "#FFB515",
+  controlSecondary: "#E09D0B",
+  controlTertiary: "#C98A01",
 
-  eventsPrimary: "#ffbf00",
-  eventsSecondary: "#e6ac00",
-  eventsTertiary: "#cc9900",
+  eventsPrimary: "#F5C402",
+  eventsSecondary: "#D4A900",
+  eventsTertiary: "#B09400",
 
-  sensingPrimary: "#5cb1d6",
-  sensingSecondary: "#47a8d1",
-  sensingTertiary: "#2e8eb8",
+  sensingPrimary: "#34CCF1",
+  sensingSecondary: "#22B2D6",
+  sensingTertiary: "#368FA9",
 
-  operatorsPrimary: "#59c059",
-  operatorsSecondary: "#46b946",
-  operatorsTertiary: "#389438",
+  operatorsPrimary: "#00B94D",
+  operatorsSecondary: "#00963E",
+  operatorsTertiary: "#006A2A",
 
-  variablesPrimary: "#ff8c1a",
-  variablesSecondary: "#ff8000",
-  variablesTertiary: "#db6e00",
+  variablesPrimary: "#FF8C1A",
+  variablesSecondary: "#E67A0F",
+  variablesTertiary: "#C96600",
 
-  listPrimary: "#ff661a",
-  listSecondary: "#ff5500",
-  listTertiary: "#e64d00",
+  listPrimary: "#FF661A",
+  listSecondary: "#E6530A",
+  listTertiary: "#C94300",
 
-  customPrimary: "#ff6680",
-  customSecondary: "#ff4d6a",
-  customTertiary: "#ff3355",
+  customPrimary: "#FF6680",
+  customSecondary: "#E64D66",
+  customTertiary: "#CC334D",
 
   extensionPrimary: "#0fbd8c",
   extensionSecondary: "#0da57a",

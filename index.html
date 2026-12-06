@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <meta charset="utf8">
 <meta name=viewport content="width=device-width, initial-scale=1">
-<title>scratchblocks dev</title>
+<title>legoeducationblocks </title>
 
-<meta name=description content="Use scratchblocks to write pictures of Scratch scripts in forum posts.">
+<meta name=description content="Use scratchblocks syntax to write pictures of Lego Education Spike scripts.">
 
 <!--
 <link rel=stylesheet href="https://fonts.googleapis.com/css?family=Noto+Sans:400,700">
@@ -48,10 +48,10 @@ body {
 <!---------------------------------------------------------------------------->
 
 <h1>
-  <a id=title href="/">scratchblocks dev</a>
+  <a id=title href="/">legoeducationblocks</a>
   <span>
     <a target="_blank" href="http://wiki.scratch.mit.edu/wiki/Block_Plugin/Syntax">help</a>
-    <a href="http://github.com/blob8108/scratchblocks2">github</a>
+    <a href="http://github.com/alexjune1206-maker/legoeducationblocks">github</a>
     <a href="generator/"><b>generate</b></a>
   </span>
 </h1>
@@ -238,9 +238,9 @@ function objUpdated() {
   var svg3 = docView3.render();
   var svg2 = docView2.render();
   preview.innerHTML = "";
-  preview.appendChild(svg3HighContrast);
+  // hidden high-contrast
   preview.appendChild(svg3);
-  preview.appendChild(svg2);
+  // hidden scratch2
   svg3HighContrast.classList.add("scratch3");
   svg3.classList.add("scratch3")
   // Need to add manually if calling View#render (folks, this is why you shouldn't use private API!)
