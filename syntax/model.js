@@ -113,11 +113,20 @@ export class Icon {
   }
 }
 
+const matrixPat = /^([0-9]{5}:){4}[0-9]{5}$/
+
 export class Input {
   constructor(shape, value, menu) {
     this.shape = shape
     this.value = value
     this.menu = menu || null
+
+    const trimmed = typeof value === "string" ? value.trim() : ""
+    this.isMatrix = shape === "string" && matrixPat.test(trimmed)
+    if (this.isMatrix) {
+      this.shape = "matrix"
+      this.value = trimmed
+    }
 
     this.isRound = shape === "number" || shape === "number-dropdown"
     this.isBoolean = shape === "boolean"
@@ -129,9 +138,9 @@ export class Input {
     this.isDarker =
       shape === "boolean" || shape === "stack" || shape === "dropdown"
     this.isSquare =
-      shape === "string" || shape === "color" || shape === "dropdown"
+      shape === "string" || shape === "color" || shape === "dropdown" || this.isMatrix
 
-    this.hasLabel = !(this.isColor || this.isInset)
+    this.hasLabel = !(this.isColor || this.isInset || this.isMatrix)
     this.label = this.hasLabel
       ? new Label(value, `literal-${this.shape}`)
       : null
@@ -150,7 +159,9 @@ export class Input {
       assert(this.value[0] === "#")
       return `[${this.value}]`
     }
-    // Order sensitive; see #439
+    if (this.isMatrix) {
+      return `[${this.value}]`
+    }
     let text = this.value ? String(this.value) : ""
     if (this.isSquare) {
       text = text.replace(/([\]\\])/g, "\\$1")
@@ -162,7 +173,7 @@ export class Input {
     if (this.hasArrow) {
       text += " v"
     } else if (hexColorPat.test(text)) {
-      text = "\\" + text // Escape hex colors
+      text = "\\" + text
     }
     return this.isRound
       ? `(${text})`
@@ -178,7 +189,7 @@ export class Input {
   translate(_lang) {
     if (this.hasArrow) {
       const value = this.menu || this.value
-      this.value = value // TODO translate dropdown value
+      this.value = value
       this.label = new Label(this.value, `literal-${this.shape}`)
     }
   }

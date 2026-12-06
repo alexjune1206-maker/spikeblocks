@@ -162,6 +162,21 @@ export class LineView {
   }
 }
 
+const spikeDirIcons = {
+  ccw: {
+    fill: "M1.647 2v22H24v-8.416h-7.156l4.07-3.327h8.394l5.351 4.038 3.02 5.68v6.033l-3.704 5.888-5.56 3.606-.93 2.477L29.308 46l6.232-2.016 5.802-4.763 4.813-8.97v-8.277l-1.094-5.679-3.719-7.018-9.328-5.237-8.809-1.061-6.361 1.789-4.57 3.19h-2.17V2",
+    stroke: "M8.507 2.979H2.94v.145l-.001 19.674v.145H22.39v-5.738h-9.92l2.476-2.537.258-.265c2.683-2.747 6.263-4.264 10.068-4.264 3.805 0 7.385 1.517 10.068 4.265 5.54 5.678 5.54 14.906 0 20.584a14.141 14.141 0 01-6.378 3.777l-.13.036.039.147 1.371 5.264.034.13.116-.032a19.685 19.685 0 008.873-5.253c3.738-3.83 5.795-8.925 5.795-14.36 0-5.436-2.057-10.532-5.796-14.362-3.734-3.827-8.7-5.931-13.992-5.931-5.293 0-10.257 2.104-13.996 5.933l-2.77 2.827V2.979zM20.43 14.226h4.9v11.696H0V22.798L.001 3.124V0h11.445v6.212a22.25 22.25 0 0113.827-4.787c6.078 0 11.796 2.423 16.082 6.815C45.639 12.629 48 18.478 48 24.697c0 6.218-2.361 12.066-6.645 16.455a22.614 22.614 0 01-10.195 6.034L28.19 48l-.377-1.448-.412-1.58-1.372-5.263-.784-3.012 1.41-.386 1.542-.422c1.9-.52 3.647-1.555 5.053-2.996 4.408-4.517 4.408-11.877 0-16.394-2.13-2.183-4.958-3.38-7.978-3.38-1.706 0-3.35.381-4.843 1.107z",
+  },
+  fw: {
+    fill: "M24 4.428l14.4 14.905-3.481 3.603-8.12-8.405.001 29.897h-5.6l-.002-29.894-8.117 8.402L9.6 19.333z",
+    stroke: "M24 0l18.678 19.333-7.76 8.031-5.043-5.219.002 25.36H18.123l-.003-25.358-5.039 5.217-7.76-8.031L24 0zm0 4.428L9.6 19.333l3.481 3.603 8.117-8.402.002 29.894h5.6l-.002-29.897 8.12 8.405 3.482-3.603L24 4.428z",
+  },
+  turn: {
+    fill: "M36 20l-10-10v7C17 17 12 22 12 31v9h6v-9c0-5.6 3-8 8-8v7l10-10z",
+    stroke: "M24 5.2L40.8 20 24 34.8V25c-3.5 0-4 1.2-4 6v11H10V31c0-10.2 5.8-16 14-16V5.2zm2 4.8v7c-5 0-8 2.4-8 8v9h-6v-9c0-9 5-14 14-14V10l10 10-10 10v-7z",
+  },
+}
+
 export class InputView {
   constructor(input) {
     Object.assign(this, input)
@@ -170,7 +185,7 @@ export class InputView {
     }
     this.isBoolean = this.shape === "boolean"
     this.isDropdown = this.shape === "dropdown"
-    this.isRound = !(this.isBoolean || this.isDropdown)
+    this.isRound = !(this.isBoolean || this.isDropdown || this.isMatrix)
 
     this.x = 0
   }
@@ -192,6 +207,7 @@ export class InputView {
       "number-dropdown": SVG.pillRect,
       color: SVG.pillRect,
       dropdown: SVG.roundRect,
+      matrix: SVG.roundRect,
 
       boolean: SVG.pointedRect,
       stack: SVG.stackRect,
@@ -207,6 +223,20 @@ export class InputView {
       w = 48
     } else if (this.isColor) {
       w = 40
+    } else if (this.isMatrix) {
+      w = 44
+    } else if (this.isDropdown && /^(forward|backward|clockwise|counterclockwise|straight|left|right)(:\s*-?\d+)?$/i.test(this.value.trim())) {
+      const m = this.value.trim().match(/^(forward|backward|clockwise|counterclockwise|straight|left|right)(?::\s*(-?\d+))?$/i)
+      this.dirType = m[1].toLowerCase()
+      this.dirNum = m[2] || null
+      if (this.dirNum) {
+        const numObj = new Label(this.dirNum, "literal-dropdown")
+        this.dirNumView = newView(numObj)
+        this.dirNumView.measure()
+        w = 30 + this.dirNumView.width + 26
+      } else {
+        w = 48
+      }
     } else if (this.hasLabel) {
       label = this.label.draw(iconStyle)
       if (this.hasArrow) {
@@ -224,7 +254,7 @@ export class InputView {
     }
     this.width = w
 
-    const h = (this.height = 32)
+    const h = (this.height = this.isMatrix ? 42 : 32)
 
     const el = InputView.shapes[this.shape](w, h)
     SVG.setProps(el, {
@@ -268,7 +298,33 @@ export class InputView {
     }
 
     const result = SVG.group([el])
-    if (this.hasLabel) {
+    if (this.dirType) {
+      let iconData = spikeDirIcons.fw
+      let tf = "translate(6, 4) scale(0.5)"
+      if (this.dirType === "counterclockwise") {
+        iconData = spikeDirIcons.ccw
+      } else if (this.dirType === "clockwise") {
+        iconData = spikeDirIcons.ccw
+        tf = "translate(30, 4) scale(-0.5, 0.5)"
+      } else if (this.dirType === "backward") {
+        iconData = spikeDirIcons.fw
+        tf = "translate(6, 28) scale(0.5, -0.5)"
+      } else if (this.dirType === "right") {
+        iconData = spikeDirIcons.turn
+      } else if (this.dirType === "left") {
+        iconData = spikeDirIcons.turn
+        tf = "translate(30, 4) scale(-0.5, 0.5)"
+      }
+      const g = SVG.group([
+        SVG.el("path", { d: iconData.fill, fill: "#FFFFFF" }),
+        SVG.el("path", { d: iconData.stroke, fill: "rgba(0,0,0,0.35)" }),
+      ])
+      SVG.setProps(g, { transform: tf })
+      result.appendChild(g)
+      if (this.dirNumView) {
+        result.appendChild(SVG.move(32, 9, this.dirNumView.draw(iconStyle)))
+      }
+    } else if (this.hasLabel) {
       result.appendChild(label)
     }
     if (this.hasArrow) {
@@ -285,9 +341,31 @@ export class InputView {
         ),
       )
     }
+    if (this.isMatrix) {
+      SVG.setProps(el, { fill: "#571CC1", stroke: "#45149E" })
+      const rows = this.value.split(":")
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 5; c++) {
+          const val = parseInt(rows[r][c], 10) || 0
+          result.appendChild(
+            SVG.move(
+              7 + c * 6,
+              6 + r * 6,
+              SVG.rect(4.5, 4.5, {
+                rx: 1,
+                ry: 1,
+                fill: val > 0 ? "#FFFFFF" : "#7D4EE0",
+                "fill-opacity": val > 0 ? Math.max(0.3, val / 9) : 0.6,
+              }),
+            ),
+          )
+        }
+      }
+    }
     return result
   }
 }
+
 
 class BlockView {
   constructor(block) {

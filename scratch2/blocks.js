@@ -151,6 +151,7 @@ class InputView {
   static get shapes() {
     return {
       string: SVG.rect,
+      matrix: SVG.roundRect,
       number: SVG.roundedRect,
       "number-dropdown": SVG.roundedRect,
       color: SVG.rect,
