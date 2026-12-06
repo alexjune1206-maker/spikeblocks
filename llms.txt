@@ -1,0 +1,49 @@
+# spikeblocks
+
+> Generate **LEGO Education SPIKE (Prime & Essential) Word Blocks** SVG and PNG images from plain text, forked and adapted from scratchblocks with official SPIKE color schemes, custom SVG icons, and interactive LED matrix supports.
+
+## Links
+- [Live Demo & Editor](https://alexjune1206-maker.github.io/spikeblocks)
+- [GitHub Repository](https://github.com/alexjune1206-maker/spikeblocks)
+
+## Strict Rules for AI Assistants
+- **NEVER use classic Scratch 3.0 blocks** (such as `move (10) steps` or `turn right (15) degrees`). Only use official LEGO Education SPIKE Word Blocks.
+- **Direction & Steering Syntax**: Use specific dropdown syntax like `[forward v]`, `[backward v]`, `[straight: 0 v]`, `[right: 100 v]`, or `[left: -50 v]`.
+- Always wrap syntax in ```` ```spikeblocks ```` fences or ```` ```scratchblocks ````, close C-blocks with `end`, format dropdowns as `[value v]`, numbers in `(50)`, strings in `[text]`, hex colors in `[#RRGGBB]`, and booleans in `<...>`.
+
+## Supported Block Reference Dictionary
+- **Events**: `when program starts`, `when [A v] is [pressed v]`, `when [C v] is [closer v] than (15) [cm v]`, `when tilted [front v]`, `when [shaken v]`, `when [left v] button [pressed v]`, `when <condition>`, `when I receive [message1 v]`, etc.
+- **Motors**: `[A v] run [clockwise v] for (1) [rotations v]`, `[A v] go [shortest path v] to position (0)`, `[A v] start motor`, `[A v] stop motor`, `[A v] set speed to (75) %`, etc.
+- **Movement**: `set movement motors to [A+B v]`, `set movement speed to (60) %`, `move [forward v] for (10) [cm v]`, `move [straight: 0 v] for (1) [rotations v]`, `start moving [straight: 0 v]`, `stop moving`, etc.
+- **Light**: `turn on [09090:00000:00000:90009:09990] for (1.5) seconds`, `write [Hello!]`, `turn off pixels`, `set Power Button light to [#ff0000]`, etc.
+- **Sound**: `play beep (60) for (0.2) seconds`, `start playing beep (60)`, `stop all sounds`.
+- **Control**: `wait (1) seconds`, `wait until <condition>`, `repeat (10) ... end`, `forever ... end`, `if <condition> then ... end`, `if <condition> then ... else ... end`, `stop [all v]`.
+- **Sensors**: `<[A v] is color [red v] ?>`, `<[B v] is [pressed v] ?>`, `<[C v] is [closer v] than (15) [cm v] ?>`, `<is tilted [front v] ?>`, `<is [shaken v] ?>`, `( timer )`, etc.
+- **Operators, Variables & Lists**: Arithmetic operations `( (0) + (0) )`, random numbers, comparisons, logic operators, variables (`set [my variable v] to (0)`), and lists.
+- **Extensions**: Line/Bar graphs, Display extensions, SPIKE Music (`play drum [snare v]`), and Weather modules.
+
+## Complete Syntax Example
+
+```spikeblocks
+when program starts
+set movement motors to [A+B v]
+set movement speed to (60) %
+raise arm at (90) degrees
+
+forever
+  if <[C v] is [closer v] than (15) [cm v] ?> then
+    stop moving
+    set Power Button light to [#ff0000]
+    turn on [09090:00000:00000:09990:90009] for (1.5) seconds
+    move [backward v] for (10) [cm v]
+    move [right: 100 v] for (1) [rotations v]
+  else
+    set Power Button light to [#00ff00]
+    turn on [09090:00000:00000:90009:09990]
+    start moving [straight: 0 v]
+  end
+end
+
+define raise arm at (angle) degrees
+[D v] go [shortest path v] to position (angle) // move arm motor
+```

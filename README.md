@@ -64,6 +64,28 @@ define raise arm at (angle) degrees
 ```
 
 ---
+## Quick Usage
+
+### Browser (CDN - Zero Setup)
+Include `spikeblocks` directly in any HTML page via jsDelivr:
+
+```html
+<script src="https://jsdelivr.com/gh/alexjune1206-maker/spikeblocks@main/browser.js"></script>
+<pre class="blocks">
+when program starts
+set movement motors to [A+B v]
+move [forward v] for (10) [cm v]
+</pre>
+<script>
+  scratchblocks.renderMatching("pre.blocks", { style: "scratch3" });
+</script>
+```
+
+### Node / Bundlers (via GitHub)
+```bash
+npm install github:alexjune1206-maker/spikeblocks
+```
+
 
 ## Development & Build
 

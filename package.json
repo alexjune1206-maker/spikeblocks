@@ -1,16 +1,16 @@
 {
-  "name": "scratchblocks",
-  "version": "3.7.2",
-  "description": "Make pictures of Scratch blocks from text.",
+  "name": "spikeblocks",
+  "version": "1.0.0",
+  "description": "Make pictures of LEGO SPIKE word blocks from text.",
   "license": "MIT",
-  "author": "Tim Radvan",
-  "homepage": "https://scratchblocks.github.io/",
+  "author": "alexjune1206-maker",
+  "homepage": "https://alexjune1206-maker.github.io/spikeblocks",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/scratchblocks/scratchblocks.git"
+    "url": "git+https://github.com/alexjune1206-maker/spikeblocks.git"
   },
   "bugs": {
-    "url": "https://github.com/scratchblocks/scratchblocks/issues"
+    "url": "https://github.com/alexjune1206-maker/spikeblocks/issues"
   },
   "type": "module",
   "main": "build/scratchblocks.min.js",
